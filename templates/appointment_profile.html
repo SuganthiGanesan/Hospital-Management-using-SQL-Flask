@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand">🏥 Appointment Details</a>
+    <a href="/appointments" class="btn btn-light">Back</a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- Appointment Info -->
+    <div class="card shadow p-3 mb-4">
+        <h5>Appointment #{{ appt.appointment_id }}</h5>
+        <p><b>Date:</b> {{ appt.appointment_date }}</p>
+        <p><b>Patient:</b>
+           <a href="/patient_profile/{{ appt.patient_id }}">
+              {{ appt.patient_name }}
+           </a>
+        </p>
+        <p><b>Doctor:</b> {{ appt.doctor_name }}</p>
+        <form method="POST" action="/update_appointment_status/{{ appt.appointment_id }}" class="mt-2">
+    <label class="fw-bold">Status:</label>
+    <select name="status_id" class="form-select w-25 d-inline">
+        {% for s in statuses %}
+        <option value="{{ s.status_id }}"
+            {% if s.status_name == appt.status_name %} selected {% endif %}>
+            {{ s.status_name }}
+        </option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-sm btn-success">Update</button>
+</form>
+
+        <p><b>Amount:</b> ₹ {{ appt.amount }}</p>
+        <p><b>Payment:</b> {{ appt.payment_status }}</p>
+    </div>
+
+    <!-- Medicines -->
+    <div class="card shadow p-3 mb-4">
+        <h5>Prescribed Medicines</h5>
+        <table class="table table-bordered">
+            <tr>
+                <th>Name</th>
+                <th>Dosage</th>
+            </tr>
+            {% for m in medicines %}
+            <tr>
+                <td>{{ m.medicine_name }}</td>
+                <td>{{ m.dosage }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Tests -->
+    <div class="card shadow p-3">
+        <h5>Tests</h5>
+        <table class="table table-bordered">
+            <tr>
+                <th>Test</th>
+                <th>Result</th>
+            </tr>
+            {% for t in tests %}
+            <tr>
+                <td>{{ t.test_name }}</td>
+                <td>{{ t.test_result }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

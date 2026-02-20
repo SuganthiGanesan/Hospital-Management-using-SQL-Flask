@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Banner Image -->
+<div style="width:100%; text-align:center;">
+    <img src="https://img.freepik.com/free-vector/hospital-building-flat-illustration_74855-5739.jpg?w=1380&t=st=1705207008~exp=1705207608~hmac=0b7e3b5d6f9b1eeafc71542f1c2b2f3546c6b878d7df054e18e9d5a2eeb3ec55" 
+         alt="Hospital Banner" 
+         style="width:100%; max-height:400px; object-fit:cover;">
+</div>
+
+<!-- Welcome Text -->
+<div style="text-align:center; padding:20px;">
+    <h1>🏥 Welcome to Our Hospital</h1>
+    <p style="font-size:20px; color:#555;">Your health is our priority. Providing excellent care for you and your loved ones.</p>
+
+    <!-- Buttons -->
+    <a href="/patients" class="btn">View Patients</a>
+    <a href="/doctors" class="btn">View Doctors</a>
+    <a href="/appointments" class="btn">View Appointments</a>
+</div>
+{% endblock %}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f8fb;
+        }
+        .navbar {
+            background-color: #0d6efd;
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h4, h3 {
+            color: #0d6efd;
+        }
+        .badge {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">🏥 HealthCare Hospital</a>
+        <div class="ms-auto">
+            <span class="text-white me-3">
+                Welcome, {{ session['patient_name'] }}
+            </span>
+            <a href="/logout" class="btn btn-light btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- 🔹 HEADER + DOWNLOAD -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold">👤 My Dashboard</h4>
+        <a href="/download_report/{{ session['patient_id'] }}" 
+           class="btn btn-success shadow-sm">
+            ⬇ Download Medical Report
+        </a>
+    </div>
+
+    <!-- 🔹 APPOINTMENTS CARD -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            Appointments & Treatment Details
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Date</th>
+                        <th>Doctor</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                        <th>Payment</th>
+                        <th>Medicine</th>
+                        <th>Dosage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for row in appointments %}
+                    <tr>
+                        <td>{{ row.appointment_id }}</td>
+                        <td>{{ row.appointment_date }}</td>
+                        <td>{{ row.doctor_name }}</td>
+                        <td>{{ row.status_name or 'N/A' }}</td>
+                        <td>{{ row.amount or 'N/A' }}</td>
+                        <td>
+                            {% if row.payment_status == 'Paid' %}
+                                <span class="badge bg-success">Paid</span>
+                            {% elif row.payment_status == 'Pending' %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ row.medicine_name or 'No Medicine' }}</td>
+                        <td>{{ row.dosage or '-' }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 🔹 MEDICAL HISTORY CARD -->
+    <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+            Medical History
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead class="table-info">
+                    <tr>
+                        <th>Disease</th>
+                        <th>Diagnosis Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for h in histories %}
+                    <tr>
+                        <td>{{ h.disease_name }}</td>
+                        <td>{{ h.diagnosis_date }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 🔹 TEST DETAILS CARD -->
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            Test Details
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead class="table-success">
+                    <tr>
+                        <th>Test Name</th>
+                        <th>Result</th>
+                        <th>Appointment Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for t in tests %}
+                    <tr>
+                        <td>{{ t.test_name }}</td>
+                        <td>{{ t.test_result }}</td>
+                        <td>{{ t.appointment_date }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
